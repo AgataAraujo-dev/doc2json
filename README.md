@@ -71,7 +71,22 @@ doc2json extrair documento.docx --esquema esquema.yaml --provedor groq
 |----------|-----------|
 | `fake` | Resposta vazia, para testar o fluxo sem IA |
 | `groq` | Groq Cloud (grátis, rápido) |
+| `ollama` | Modelo local via Ollama, sem chave |
 | `bedrock` | Amazon Bedrock (requer AWS configurada) |
+
+### Configurando o Ollama (local)
+
+Instale o [Ollama](https://ollama.com/) e, com ele em execução, baixe um modelo:
+
+```bash
+ollama pull qwen3:4b
+doc2json extrair documento.docx --esquema esquema.yaml --provedor ollama
+```
+
+A configuração padrão usa `qwen3:4b` em `http://127.0.0.1:11434`, sem chave.
+Se o Ollama estiver em outro endereço ou você já tiver outro modelo, use
+`OLLAMA_HOST` e `OLLAMA_MODEL`. Os documentos são enviados ao servidor
+especificado em `OLLAMA_HOST`.
 
 ### Configurando o Groq (recomendado)
 

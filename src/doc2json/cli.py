@@ -20,7 +20,11 @@ def criar_llm(provedor: str) -> LLM:
         from .llm.groq import GroqLLM
 
         return GroqLLM()
-    raise typer.BadParameter(f'Provedor desconhecido: {provedor}. Use fake, groq ou bedrock.')
+    if provedor == 'ollama':
+        from .llm.ollama import OllamaLLM
+
+        return OllamaLLM()
+    raise typer.BadParameter(f'Provedor desconhecido: {provedor}. Use fake, groq, bedrock ou ollama.')
 
 
 @app.callback()
@@ -32,7 +36,7 @@ def principal() -> None:
 def extrair(
     arquivo: Path = typer.Argument(..., exists=True, help='Documento (.pdf, .docx ou .xlsx)'),
     esquema: Path = typer.Option(..., '--esquema', '-e', exists=True, help='YAML com os campos'),
-    provedor: str = typer.Option('fake', '--provedor', '-p', help='fake ou bedrock'),
+    provedor: str = typer.Option('fake', '--provedor', '-p', help='fake, groq, bedrock ou ollama'),
     saida: Path | None = typer.Option(None, '--saida', '-o', help='Salva o JSON neste arquivo'),
 ) -> None:
     '''Lê um documento e devolve os campos do esquema em JSON.'''
